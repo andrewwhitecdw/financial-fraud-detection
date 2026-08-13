@@ -113,7 +113,7 @@ def cramers_v(x, y):
     Compute correlation of categorical field x with target y.
     See https://en.wikipedia.org/wiki/Cram%C3%A9r's_V
     """
-    confusion_matrix = cudf.crosstab(x, y).to_numpy()
+    confusion_matrix = pd.crosstab(x, y).to_numpy()
     chi2 = ss.chi2_contingency(confusion_matrix)[0]
     n = confusion_matrix.sum().sum()
     r, k = confusion_matrix.shape
