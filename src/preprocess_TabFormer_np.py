@@ -176,7 +176,7 @@ def preprocess_data(tabformer_base_path):
     assert data.isnull().sum().sum() == 0
 
     # Clean up the Amount field
-    data[COL_AMOUNT] = data[COL_AMOUNT].str.replace("$", "").astype("float")
+    data[COL_AMOUNT] = data[COL_AMOUNT].str.replace("$", "", regex=False).astype("float")
 
     # Change the 'Fraud' values to be integer
     fraud_to_binary = {"No": 0, "Yes": 1}
