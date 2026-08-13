@@ -82,6 +82,10 @@ jobs:
           cat conda/notebook_env.yaml
           export G_SLICE=always-malloc
           mamba config set use_lockfiles False
+          # Ensure idempotency on self-hosted runners where the env may already exist
+          if mamba env list | grep -q "^fraud_blueprint_env "; then
+            mamba env remove -n fraud_blueprint_env -y
+          fi
           mamba env create -f conda/notebook_env.yaml -y
           conda activate fraud_blueprint_env
           echo "===================== Conda environment created successfully ====================="
