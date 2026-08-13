@@ -53,7 +53,7 @@ RUN conda install python=3.12
 # RUN conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main && \
 #     conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
 
-RUN conda install --override-channels -c nvidia -c conda-forge \
+RUN conda install --override-channels -c pytorch -c nvidia -c conda-forge \
     pytorch=2.7.0=*cuda126* \
     py-xgboost=3.0.2=*cuda128* \
     ncurses
