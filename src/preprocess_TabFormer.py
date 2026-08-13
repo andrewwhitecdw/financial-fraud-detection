@@ -253,7 +253,7 @@ def preprocess_data(tabformer_base_path):
     nr_unique_card = data[COL_CARD].unique().shape[0]
     nr_unique_merchant = data[COL_MERCHANT].unique().shape[0]
     nr_unique_mcc = data[COL_MCC].unique().shape[0]
-    nr_elements = max(nr_unique_merchant, nr_unique_card)
+    nr_elements = max(nr_unique_merchant, nr_unique_card, nr_unique_mcc)
 
     data_ids[COL_CARD] = [data[COL_CARD][0]] * nr_elements
     data_ids[COL_MERCHANT] = [data[COL_MERCHANT][0]] * nr_elements
