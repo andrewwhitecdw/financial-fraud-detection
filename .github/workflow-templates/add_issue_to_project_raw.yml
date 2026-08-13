@@ -18,14 +18,14 @@ jobs:
           PROJECT_NUMBER: YOUR_PROJECT_NUMBER
         run: |
           gh api graphql -f query='
-            query($user: String!, $number: Int!) {
-              user(login: $user){
+            query($org: String!, $number: Int!) {
+              organization(login: $org){
                 projectV2(number: $number) {
                   id
                 }
               }
-            }' -f user=$USER -F number=$PROJECT_NUMBER > project_data.json
-          echo 'PROJECT_ID='$(jq '.data.user.projectV2.id' project_data.json) >> $GITHUB_ENV
+            }' -f org=$ORGANIZATION -F number=$PROJECT_NUMBER > project_data.json
+          echo 'PROJECT_ID='$(jq '.data.organization.projectV2.id' project_data.json) >> $GITHUB_ENV
                     
       - name: Add issue to project
         env:
