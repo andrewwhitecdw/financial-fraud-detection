@@ -965,8 +965,8 @@ def load_hetero_graph(base):
                     node_feature_mask[node_name] = mask_df
                     feature_mask = mask_df.to_numpy(dtype=np.int32).ravel()
                 else:
-                    # create a mask with all zeros
-                    feature_mask = np.zeros(node_df.shape[1], dtype=np.int32)
+                    # create a mask with all ones
+                    feature_mask = np.ones(node_df.shape[1], dtype=np.int32)
                 out[f"feature_mask_{node_name}"] = feature_mask
 
     # --- Edges: group into base, attr, label by filename suffix ---
