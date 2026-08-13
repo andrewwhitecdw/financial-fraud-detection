@@ -1055,9 +1055,9 @@ def prepare_bipartite_structures(edge_list: np.ndarray):
     if not degrees_A:
         raise ValueError("No nodes found in partition A.")
 
-    max_deg = min(5, max(degrees_A.values()))
-    # deterministic tie-break: smallest node id
-    anchor_A = min([a for a, d in degrees_A.items() if d == max_deg])
+    # true highest-degree anchor, deterministic tie-break by smallest node id
+    anchor_A = min(degrees_A, key=lambda a: (-degrees_A[a], a))
+    max_deg = degrees_A[anchor_A]
 
     # 1-hop (B) and 2-hop (A) around the anchor
     one_hop_B = sorted(neighbors_A[anchor_A])
